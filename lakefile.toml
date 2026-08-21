@@ -1,0 +1,19 @@
+name = "KaltonPeckPalomar"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "KaltonPeck"
+git = "https://github.com/adas1236/KaltonPeck"
+rev = "f4d2ef05b138c20e41eb2027a9565331895f879e"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

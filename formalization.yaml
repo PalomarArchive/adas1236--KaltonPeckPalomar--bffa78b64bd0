@@ -1,0 +1,148 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Kalton--Peck rank-parity obstruction"
+  description: >-
+    A Lean 4 formalization of a mod-two rank identity for bounded operators on strong symplectic
+    real Banach spaces, its specialization to the real Kalton--Peck space, and the consequence
+    that no hyperplane in a presented real Kalton--Peck space admits a bounded complex structure.
+  authors: ["Avik Das"]
+  responsible_maintainers: ["Avik Das"]
+  license: "MIT"
+  authorship_note: >-
+    The author and maintainer values are conservative proposals based on the substantive
+    repository's copyright and ownership records; HUMAN_REVIEW.md requests confirmation.
+
+repository:
+  substantive_formalization:
+    id: "adas1236/KaltonPeck"
+    revision: "f4d2ef05b138c20e41eb2027a9565331895f879e"
+
+sources:
+  - title: "Preliminary Kalton--Peck (for your eyes only)"
+    authors: ["V. Ferenczi", "Ch. Rosendal"]
+    id: "https://github.com/adas1236/KaltonPeck/blob/f4d2ef05b138c20e41eb2027a9565331895f879e/paper.tex"
+    type: "paper"
+    location: "thm:rank_parity_general, thm:rank_parity_Z2, and cor:no-hyperplane-complex"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      The title, author publication names, formalizes relationship, public link, and conservative
+      endorsement status all require the confirmations listed in HUMAN_REVIEW.md.
+  - title: "Twisted sums of sequence spaces and the three-space problem"
+    authors: ["N. J. Kalton", "N. T. Peck"]
+    id: "Trans. Amer. Math. Soc. 255 (1979), 1--30"
+    type: "paper"
+    relationship: "background"
+  - title: "A symplectic Banach space with no Lagrangian subspaces"
+    authors: ["N. J. Kalton", "C. Swanson"]
+    id: "Trans. Amer. Math. Soc. 273 (1982), 385--392"
+    type: "paper"
+    relationship: "background"
+  - title: "Operators on the Kalton--Peck space Z2"
+    authors: ["J. M. F. Castillo", "M. González", "R. Pino"]
+    id: "Israel J. Math. 269 (2025), 185--212"
+    type: "paper"
+    relationship: "background"
+  - title: "Skew-adjoint linear relations between Banach spaces"
+    authors: ["H. Li", "C. Zhu"]
+    id: "arXiv:2404.08445"
+    type: "paper"
+    relationship: "background"
+
+related_formalizations: []
+
+classification:
+  arxiv: ["math.FA"]
+  msc2020: ["46B03", "46B20", "47A53"]
+
+status:
+  scope: >-
+    The three compared theorems concern complete real normed spaces and bounded real-linear maps:
+    general symplectic/Fredholm rank parity, Kalton--Peck rank parity, and the absence of a complex
+    structure on any hyperplane of a space equipped with RealKaltonPeckPresentation.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "KaltonPeck.rankParityGeneral"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      note: "Solution.lean exposes the proved declaration from the pinned substantive dependency."
+    - declaration: "KaltonPeck.rankParityZ2"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      note: "Solution.lean exposes the proved declaration from the pinned substantive dependency."
+    - declaration: "KaltonPeck.noHyperplaneComplexStructure"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      note: "Solution.lean exposes the proved declaration from the pinned substantive dependency."
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-5", "GPT-5.5 Pro"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Lean 4 and Mathlib compilation, scripted sorry and axiom checks, and documented agent
+        workflows with disjoint implementation and read-only review assignments.
+  notes: >-
+    The manuscript discloses GPT-5.5 Pro assistance, and the substantive repository records
+    agent-assisted formalization and agent review. Exact model roles and the division between
+    manuscript and formalization assistance require human confirmation.
+
+fidelity:
+  divergences: >-
+    The selected Z2 statements quantify over any complete real normed space equipped with a
+    RealKaltonPeckPresentation rather than naming one concrete Lean type. That structure packages
+    bijective linear coordinates onto admissible Kalton--Peck pairs together with two-sided norm
+    bounds. Strong symplectic forms are represented by an equivalence to the continuous dual with
+    vanishing diagonal values; hyperplanes are closed real submodules of quotient finrank one;
+    complex structures are bounded real-linear endomorphisms squaring to -I. The selected results
+    do not formalize every assertion in the manuscript abstract, including the further claim about
+    isomorphism to hyperplanes. Novelty is unknown and is not asserted.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex agents"]
+  notes: >-
+    The substantive repository documents independent agent review of statement fidelity,
+    dependency structure, source use, Lean compilation, sorries, and axiom closure. No human-expert
+    peer review is claimed here; HUMAN_REVIEW.md asks for confirmation of the final review record.
+
+alignment:
+  namespace: "KaltonPeck"
+  statements:
+    - source: "paper.tex: thm:rank_parity_general"
+      lean: "KaltonPeck.rankParityGeneral"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        General parity between rank(T^2 + I) and nullity(I + T-adjoint T) under finite-rank and
+        Fredholm hypotheses on a strong symplectic real Banach space.
+    - source: "paper.tex: thm:rank_parity_Z2"
+      lean: "KaltonPeck.rankParityZ2"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        The Kalton--Peck space is represented invariantly by RealKaltonPeckPresentation; the theorem
+        proves even rank for T^2 + I whenever that operator has finite rank.
+    - source: "paper.tex: cor:no-hyperplane-complex"
+      lean: "KaltonPeck.noHyperplaneComplexStructure"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Every closed real submodule with quotient finrank one lacks a bounded real-linear
+        endomorphism squaring to -I, conditional on RealKaltonPeckPresentation.
+
+acknowledgements: >-
+  The substantive manuscript thanks J. M. F. Castillo, G. Godefroy, W. B. Johnson, and
+  G. Schechtman for comments; the exact public credit should be confirmed before submission.
