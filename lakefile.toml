@@ -2,11 +2,6 @@ name = "KaltonPeckPalomar"
 version = "0.1.0"
 defaultTargets = ["Challenge", "Solution"]
 
-[leanOptions]
-pp.unicode.fun = true
-relaxedAutoImplicit = false
-maxSynthPendingDepth = 3
-
 [[require]]
 name = "KaltonPeck"
 git = "https://github.com/adas1236/KaltonPeck"
