@@ -2,45 +2,22 @@
 
 This repository is a Palomar wrapper around
 [`adas1236/KaltonPeck`](https://github.com/adas1236/KaltonPeck) at the exact public commit
-`752dec47b173d05df3eeb579c1cd392335b87b60`. `Challenge.lean` is the compact statement of record;
-`Solution.lean` contains the exact project-level definitions, theorem statements, and proof bodies;
-the supporting development remains in the pinned dependency; and `comparator.json` selects all
-three results.
+`752dec47b173d05df3eeb579c1cd392335b87b60`.
 
-## Compared results
+## General overview
 
-- `KaltonPeck.rankParityGeneral` says that, for a bounded operator `T` on a strong symplectic real
-  Banach space, the finite rank of `T² + I` is congruent modulo two to the nullity of
-  `I + T⁺T`, provided the latter operator is Fredholm.
-- `KaltonPeck.rankParityZ2` specializes the obstruction to a presented real Kalton--Peck space:
-  whenever `T² + I` has finite rank, that rank is even.
-- `KaltonPeck.noHyperplaneComplexStructure` concludes that no hyperplane of a presented real
-  Kalton--Peck space supports a bounded real-linear complex structure.
+This project formalizes results about the real Kalton--Peck space `Z_2`.
+It develops the functional-analytic and symplectic machinery needed to prove a
+rank-parity theorem for finite-rank perturbations of operators on `Z_2`.  The
+main result specializes this parity theorem to show that the rank of `T^2 + 1`
+is even whenever it is finite.  As a consequence, a hyperplane of `Z_2` cannot
+carry a complex structure.
 
-## Definition guide
+The top-level theorem statements are in `KaltonPeck.lean`:
 
-A `StrongSymplecticForm` is an alternating continuous bilinear form whose induced map to the
-continuous dual is a continuous linear equivalence. `IsFredholm` means finite-dimensional kernel,
-closed range, and finite-dimensional quotient by the range. `HasFiniteRank` means that the
-algebraic range is finite-dimensional.
-
-`RealKaltonPeckPresentation` does not select one concrete Lean type. It equips any complete real
-normed space with injective and surjective linear coordinates onto admissible Kalton--Peck pairs,
-together with two-sided comparison bounds between the ambient norm and the standard quasi-norm.
-A hyperplane is a closed real submodule whose quotient has finrank one. A complex structure is a
-bounded real-linear endomorphism whose square is `-I`.
-
-## Scope and fidelity
-
-The two Kalton--Peck theorems are conditional on `RealKaltonPeckPresentation`. The wrapper records
-the exact factor-two centralizer, summability, admissible-pair, and norm-comparison vocabulary used
-by the substantive development. The general theorem uses the project's explicit definitions of
-strong symplectic form, adjoint, Fredholmness, rank, and nullity.
-
-These three declarations do not formalize every statement in the manuscript abstract. In
-particular, this submission selects absence of complex structures on hyperplanes; it does not
-select or independently check the further implication that the real Kalton--Peck space is or is
-not isomorphic to its hyperplanes. This wrapper makes no novelty claim; novelty is unknown.
+- `rankParityGeneral` proves the abstract symplectic Fredholm rank-parity result.
+- `rankParityZ2` applies it to `Z_2`.
+- `noHyperplaneComplexStructure` derives the hyperplane obstruction.
 
 ## Sources and proof architecture
 
@@ -88,3 +65,6 @@ runs Comparator with a protected configuration and requires both Lean-kernel and
 ## Licence
 
 The wrapper is licensed under the MIT License; see `LICENSE`.
+
+
+
