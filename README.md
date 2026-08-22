@@ -1,10 +1,11 @@
 # Kalton--Peck rank-parity obstruction
 
-This repository is a thin Palomar wrapper around
+This repository is a Palomar wrapper around
 [`adas1236/KaltonPeck`](https://github.com/adas1236/KaltonPeck) at the exact public commit
-`f4d2ef05b138c20e41eb2027a9565331895f879e`. It is neither a fork nor a copy of the proof
-development. `Challenge.lean` is the compact statement of record; `Solution.lean` imports the
-proved declarations from that pinned dependency; and `comparator.json` selects all three results.
+`752dec47b173d05df3eeb579c1cd392335b87b60`. `Challenge.lean` is the compact statement of record;
+`Solution.lean` contains the exact project-level definitions, theorem statements, and proof bodies;
+the supporting development remains in the pinned dependency; and `comparator.json` selects all
+three results.
 
 ## Compared results
 
@@ -43,18 +44,17 @@ not isomorphic to its hyperplanes. This wrapper makes no novelty claim; novelty 
 
 ## Sources and proof architecture
 
-The result statements are taken from the commit-pinned manuscript
-[`paper.tex`](https://github.com/adas1236/KaltonPeck/blob/f4d2ef05b138c20e41eb2027a9565331895f879e/paper.tex),
-currently titled *Preliminary Kalton--Peck (for your eyes only)* and attributed there to
-V. Ferenczi and Ch. Rosendal. The source title, names, relationship, and endorsement status remain
-subject to the checklist in `HUMAN_REVIEW.md`.
+The result statements are Theorem 5.1, the introductory rank-parity obstruction obtained from
+Theorem 5.1 and Proposition 6.3, and Corollary 7.1 of
+[*Kalton-Peck space is not isomorphic to its hyperplanes*](https://arxiv.org/abs/2608.02126), by
+Avik Das, Valentin Ferenczi, and Christian Rosendal.
 
 The mathematical background includes Kalton--Peck's 1979 construction of the twisted sequence
 space, Kalton--Swanson's 1982 symplectic structure, Castillo--González--Pino's operator theory for
-`Z₂`, and Li--Zhu's mod-two theory for skew-adjoint Fredholm relations. Full citations are recorded
-in `formalization.yaml` and the pinned manuscript.
+`Z₂`, and Li--Zhu's mod-two theory for skew-adjoint Fredholm relations. The paper supplies the full
+bibliographic context.
 
-In the imported proof, `rankParityGeneral` combines a finite-rank polynomial-kernel package, an
+In the proof, `rankParityGeneral` combines a finite-rank polynomial-kernel package, an
 auxiliary alternating Fredholm form, finite-codimensional parity, and evenness of a restricted
 radical. `rankParityZ2` transports the Kalton--Swanson form, obtains the needed graph/Fredholm
 kernel result, applies the general theorem, and cancels an even nullity. The last theorem extends a
@@ -63,11 +63,11 @@ contradicting `rankParityZ2`.
 
 ## Production and review
 
-The manuscript discloses GPT-5.5 Pro assistance for exploration and literature discovery. The
-substantive repository records agent-assisted Lean development and separate read-only agent
-review of statement fidelity, dependency structure, source use, builds, sorries, and axioms. The
-provisional registry status is therefore `agent-reviewed`; no human-expert peer review is claimed.
-Exact AI roles and any additional human review must be confirmed in `HUMAN_REVIEW.md`.
+GPT-5.5 Pro was used in the initial proofs, and Codex with GPT-5.6 Sol was used in the Lean
+formalization. Avik Das has verified that the Lean statements faithfully match the paper. OpenAI
+Codex agents separately reviewed statement fidelity, dependency structure, source use, builds,
+sorries, and axioms. The registry status is `author-verified`; no human-expert peer review of the
+internal Lean proofs is claimed.
 
 ## Build
 

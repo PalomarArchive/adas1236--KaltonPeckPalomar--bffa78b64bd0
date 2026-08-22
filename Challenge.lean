@@ -105,6 +105,8 @@ structure RealKaltonPeckPresentation (X : Type*) [NormedAddCommGroup X]
     c * kaltonPeckQuasiNorm (coordinates z) ≤ ‖z‖ ∧
       ‖z‖ ≤ C * kaltonPeckQuasiNorm (coordinates z)
 
+/-- For a real symplectic Banach space (X, ω) and T ∈ L(X), if rank(T^2 + I) is finite
+and I + T^+ T is Fredholm, then rank(T^2 + I) = dim ker (I + T^+ T) (mod 2). -/
 theorem rankParityGeneral {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [CompleteSpace X] (ω : StrongSymplecticForm X) (T : X →L[ℝ] X)
     (hFredholm : IsFredholm (1 + ω.adjoint T * T))
@@ -112,11 +114,13 @@ theorem rankParityGeneral {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     Nat.ModEq 2 (operatorRank (T ^ 2 + 1)) (nullity (1 + ω.adjoint T * T)) := by
   sorry
 
+/-- For T ∈ L(Z_2), if rank(T^2 + I) is finite, then rank(T^2 + I) is even. -/
 theorem rankParityZ2 {Z₂ : Type*} [NormedAddCommGroup Z₂] [NormedSpace ℝ Z₂]
     [CompleteSpace Z₂] (_hZ₂ : RealKaltonPeckPresentation Z₂) (T : Z₂ →L[ℝ] Z₂)
     (hFiniteRank : HasFiniteRank (T ^ 2 + 1)) : Even (operatorRank (T ^ 2 + 1)) := by
   sorry
 
+/-- No hyperplane of Z_2 has a complex structure. -/
 theorem noHyperplaneComplexStructure {Z₂ : Type*} [NormedAddCommGroup Z₂]
     [NormedSpace ℝ Z₂] [CompleteSpace Z₂] (_hZ₂ : RealKaltonPeckPresentation Z₂) :
     ∀ H : Submodule ℝ Z₂, IsHyperplane H → ¬∃ J : H →L[ℝ] H, IsComplexStructure J := by

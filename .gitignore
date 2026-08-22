@@ -2,3 +2,5 @@
 *.olean
 *.ilean
 *.trace
+/VERIFICATION.md
+/HUMAN_REVIEW.md

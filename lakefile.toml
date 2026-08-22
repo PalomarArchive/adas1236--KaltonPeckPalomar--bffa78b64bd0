@@ -10,7 +10,7 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "KaltonPeck"
 git = "https://github.com/adas1236/KaltonPeck"
-rev = "f4d2ef05b138c20e41eb2027a9565331895f879e"
+rev = "752dec47b173d05df3eeb579c1cd392335b87b60"
 
 [[lean_lib]]
 name = "Challenge"
