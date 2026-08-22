@@ -6,7 +6,7 @@ This repository is a Palomar wrapper around
 
 ## General overview
 
-This project formalizes results about the real Kalton--Peck space `Z_2`.
+This project formalizes results about the real Kalton--Peck space `Z_2` and (strong) symplectic Banach spaces.
 It develops the functional-analytic and symplectic machinery needed to prove a
 rank-parity theorem for finite-rank perturbations of operators on `Z_2`.  The
 main result specializes this parity theorem to show that the rank of `T^2 + 1`

@@ -13,6 +13,8 @@ project:
         $\rank(T^2 + I) \equiv \dim \ker (I + T^+T) \pmod 2$.
     In the above, $T^+$ represents the symplectic adjoint. See our paper for more depth in definitions.
     This identity is applied to show that no hyperplane of the real Kalton-Peck space has a complex structure.
+    We note that in our notation, a symplectic Banach space always assumes that the symplectic form \omega is a strong symplectic form.
+    See our paper for more detail on the definitions.
 
     We formalize:
      (1) The mod-2 identity for arbitrary real symplectic Banach spaces
